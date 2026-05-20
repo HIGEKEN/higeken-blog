@@ -1,0 +1,17 @@
+{
+  "name": "blog-astro-netlify",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node ./scripts/run-astro.mjs dev",
+    "build": "node ./scripts/run-astro.mjs build",
+    "check": "node ./scripts/run-astro.mjs check",
+    "preview": "node ./scripts/run-astro.mjs preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "latest",
+    "astro": "^5.0.0",
+    "typescript": "latest"
+  },
+  "devDependencies": {}
+}

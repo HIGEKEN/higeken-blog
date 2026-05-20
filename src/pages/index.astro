@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="BLOG" description="Astro と Netlify で公開するブログ">
+  <section class="page-heading">
+    <p class="eyebrow">Astro + Netlify</p>
+    <h1>BLOG</h1>
+    <p>軽く、速く、運用しやすいブログ公開環境。</p>
+  </section>
+
+  <section class="post-list" aria-label="記事一覧">
+    {
+      posts.map((post) => (
+        <article class="post-card">
+          <div>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('ja-JP')}
+            </time>
+            <h2>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+          </div>
+          <ul class="tags" aria-label="タグ">
+            {post.data.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>
